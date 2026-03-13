@@ -37,6 +37,80 @@ body {
   padding: 40px 24px 80px;
 }
 
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.brand-block {
+  display: grid;
+  gap: 10px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 38px);
+}
+
+.topbar-actions {
+  display: grid;
+  gap: 14px;
+  justify-items: end;
+}
+
+.menu-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.menu-tabs button {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.menu-tabs button.active {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 12px 20px rgba(242, 125, 82, 0.3);
+}
+
+.auth-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.auth-form {
+  margin-top: 24px;
+}
+
+.auth-note {
+  max-width: none;
+}
+
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -44,6 +118,163 @@ body {
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 32px;
+}
+
+.hero-side {
+  display: grid;
+  gap: 16px;
+  justify-items: end;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.session-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.analytics-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), #fff4eb);
+  border: 1px solid var(--line);
+}
+
+.analytics-card span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.analytics-card strong {
+  font-size: 24px;
+}
+
+.analytics-card.balance {
+  background: linear-gradient(135deg, #fff5db, #ffe4d6);
+}
+
+.income-text {
+  color: var(--income);
+}
+
+.expense-text {
+  color: var(--expense);
+}
+
+.chart-card {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), #fffaf6);
+}
+
+.chart-header {
+  margin-bottom: 16px;
+}
+
+.chart-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.chart-header p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bar-chart {
+  display: grid;
+  gap: 14px;
+}
+
+.bar-row {
+  display: grid;
+  gap: 8px;
+}
+
+.bar-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.bar-labels strong {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(242, 125, 82, 0.12);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f27d52, #ffb36d);
+  box-shadow: 0 8px 16px rgba(242, 125, 82, 0.25);
+}
+
+.guide-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.guide-hero h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.guide-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.guide-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.guide-list li + li {
+  margin-top: 8px;
 }
 
 .view-tabs {
@@ -458,6 +689,29 @@ button.ghost.danger:hover {
     align-items: flex-start;
   }
 
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar-actions {
+    justify-items: stretch;
+  }
+
+  .menu-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero-side {
+    width: 100%;
+    justify-items: stretch;
+  }
+
+  .hero-actions {
+    justify-content: space-between;
+  }
+
   .total-card {
     width: 100%;
   }
@@ -472,7 +726,20 @@ button.ghost.danger:hover {
     justify-content: space-between;
   }
 
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
   .period-filter {
     width: 100%;
+  }
+
+  .bar-labels {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

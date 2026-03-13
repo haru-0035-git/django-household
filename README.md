@@ -1,31 +1,62 @@
-﻿## 構成
+## Stack
 
-- フロントエンド：React(TypeScript)
-- バックエンド：Django
+- Frontend: React (TypeScript)
+- Backend: Django
+- Auth: Django session auth
 
-## 概要
+## Overview
 
-シンプルな家計簿アプリです。React で入力・一覧・合計表示を行い、Django は JSON API で登録と取得を行います。
+This is a simple household ledger app. Signup is intentionally disabled. You use a single preconfigured account and log in to manage your own data.
 
-## 起動方法
+## Why split Compose files
 
-### バックエンド
+Development and production need different container behavior.
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+- Development needs the Vite dev server, Django `runserver`, bind mounts, and hot reload
+- Production needs built static assets, `gunicorn`, and fewer exposed ports
+
+This repository uses separate files.
+
+- `compose.yaml`: development
+- `compose.prod.yaml`: production
+
+## Setup
+
+Create `.env` in the repository root from `.env.example`.
+
+```dotenv
+HOUSEHOLD_USERNAME=your-name
+HOUSEHOLD_PASSWORD=change-this-password
 ```
 
-### フロントエンド
+The user is created or updated automatically at startup by `python manage.py bootstrap_user`.
+
+## Development
 
 ```powershell
-cd frontend
-npm install
-npm run dev
+docker compose up --build
 ```
 
-ブラウザで `http://localhost:5173` を開きます（Vite の開発サーバーが `/api` を Django にプロキシします）。
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:8000`
+
+Stop:
+
+```powershell
+docker compose down
+```
+
+## Production-style run
+
+```powershell
+docker compose -f compose.prod.yaml up --build -d
+```
+
+- App: `http://localhost:8081`
+- Backend is only reachable from the frontend container
+
+Stop:
+
+```powershell
+docker compose -f compose.prod.yaml down
+```
